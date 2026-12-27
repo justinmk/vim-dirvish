@@ -494,7 +494,7 @@ func! s:open_dir(d, reload) abort
   for pat in ['', ':~:.', ':~']
     let dir = fnamemodify(d._dir, pat)
     if dir == '' | continue | endif
-    let bnr = bufnr('^'.dir.'$')
+    let bnr = bufnr('^\V'.escape(dir, '\').'\m$')
     if -1 != bnr
       break
     endif
